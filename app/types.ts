@@ -1,4 +1,4 @@
-export type ViewType = 'home' | 'collections' | 'configure' | 'bag';
+export type ViewType = 'home' | 'collections' | 'configure' | 'bag' | 'admin';
 
 export interface CartItem {
   id: string;
@@ -23,3 +23,13 @@ export interface Product {
   description?: string;
   specs?: string;
 }
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: 'Admin' | 'Editor' | 'Customer';
+  status: 'Active' | 'Suspended';
+  dateAdded: string;
+}
+

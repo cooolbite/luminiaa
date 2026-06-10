@@ -1,98 +1,108 @@
-# LUMINA Photography Storefront — Onboarding Guide
+# 🌌 LUMINA: Professional Photography Storefront & Admin Shell
 
-Welcome to the **LUMINA** project! This repository contains a premium, high-fidelity digital catalog and e-commerce experience for the LUMINA Professional Series camera and lens ecosystems. 
+[![Next.js Framework](https://img.shields.io/badge/Next.js-15.1.0-black?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React Version](https://img.shields.io/badge/React-19.0.0-blue?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![AI Integration](https://img.shields.io/badge/Gemini_AI-Powered-FF6B6B?style=for-the-badge&logo=google-gemini&logoColor=white)](https://ai.google.dev/)
+[![License MIT](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-This guide will help you understand the architecture, setup the development environment, and make your first contributions.
-
----
-
-## 1. Project Overview & Tech Stack
-
-LUMINA is built as a highly interactive, fluid frontend storefront application utilizing modern React and Next.js features.
-
-* **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-* **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with PostCSS integration
-* **Type System**: TypeScript
-* **Icons**: Google Material Symbols Outlined (CDN-loaded in `globals.css`)
+Welcome to **LUMINA**, a state-of-the-art open-source digital storefront and administration panel designed for the LUMINA Professional Series camera and lens ecosystems. This repository showcase next-gen frontend engineering, glassmorphism design layouts, and fully dynamic client state propagation.
 
 ---
 
-## 2. Directory Structure
+## ✨ Features at a Glance
 
-```text
-luminiaa/
-├── app/                  # Main Next.js application folder
-│   ├── components/       # UI View segments
-│   │   ├── BagView.tsx        # Shopping bag & checkout flow
-│   │   ├── CollectionsView.tsx # Catalog grid and item list
-│   │   ├── ConfigureView.tsx   # Premium 360-tilt product customizer
-│   │   └── HomeView.tsx        # Hero landing page
-│   ├── data.ts           # Product details and starting states
-│   ├── globals.css       # Tailwind directives & design system tokens
-│   ├── layout.tsx        # Root HTML shell & SEO Metadata configuration
-│   ├── page.tsx          # Main View Controller & core state machine
-│   └── types.ts          # TypeScript interfaces (Product, CartItem, etc.)
-├── next.config.ts        # Next.js configurations
-├── postcss.config.mjs    # PostCSS configs for Tailwind v4 integration
-├── tsconfig.json         # TypeScript compiler configurations
-└── package.json          # Node scripts and dependencies
+* **🎨 360° Interactive Product Customizer**: Includes dynamic mouse-tilt perspective tracking that adjusts the 3D-feeling layout as the cursor moves over target elements.
+* **🔧 Workspace Admin Control Center**: A central administration panel to:
+  * Manage catalog stock (search, add, edit, or delete items in real-time).
+  * Directory user permissions (suspend/activate users, manage role tiers).
+  * Inspect key metrics telemetry (simulated revenue charts and telemetry logs).
+* **🛒 High-Fidelity Checkout Bag**: Stateful shopping bag calculations with dynamic option pricing adjustments.
+* **💫 Premium Motion Choreography**: Built using `motion` (Framer Motion) for fluid tab transitions, fade-in-up alerts, and active feedback states.
+* **🌐 Multilingual Setup**: Includes standard layouts prepared for localization.
+
+---
+
+## 🛠️ System Architecture
+
+LUMINA utilizes lifted React states for global data propagation. Any updates performed within the administrative console take effect immediately across all other active client viewports:
+
+```mermaid
+graph TD
+    A[App Component - page.tsx State] -->|Products State| B(CollectionsView)
+    A -->|Products State| C(AdminView)
+    A -->|Users State| C
+    A -->|Cart State| D(BagView)
+    A -->|Cart Actions| E(ConfigureView)
+  
+    C -->|onAdd/onEdit/onDelete| A
+    C -->|onToggleStatus| A
+    E -->|onAddToBag| A
+    B -->|onAddToBag| A
 ```
 
 ---
 
-## 3. Getting Started
+## 🚀 Quick Start & Installation
 
 ### Prerequisites
 
-Ensure you have **Node.js** (v18.0.0 or later recommended) and **npm** installed on your machine.
+Ensure you have **Node.js** (v18.0.0 or later) and **npm** installed.
 
-### Installation & Run
+### Installation
 
-1. **Clone the repository** and navigate to the project directory.
-2. **Install all packages**:
+1. **Clone the repository**:
+
+   ```bash
+   git clone https://github.com/cooolbite/luminiaa.git
+   cd luminiaa
+   ```
+
+2. **Install all dependencies**:
+
    ```bash
    npm install
    ```
-3. **Configure Environment Variables**:
-   Copy `.env.example` to create your local variables configuration file:
+
+3. **Configure Environment variables**:
+   Create a `.env.local` file by copying the example:
+
    ```bash
    cp .env.example .env.local
    ```
-   *(Ensure you populate `GEMINI_API_KEY` in `.env.local` if you are using AI assistant features.)*
-4. **Start the development server**:
+
+   *(Ensure you populate your `GEMINI_API_KEY` to unlock AI product telemetry generation features).*
+4. **Launch local dev environment**:
+
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser to inspect the application.
+
+   The storefront is now active at [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 4. Key Development Workflows
+## 🤖 AI Telemetry & Assistant Integration
 
-### A. How to Add a New Product to the Catalog
-1. Open [app/data.ts](file:///c:/Users/cooolbite/Desktop/luminiaa/app/data.ts).
-2. Append a new product object to the `collectionsProducts` array following the `Product` type contract from [app/types.ts](file:///c:/Users/cooolbite/Desktop/luminiaa/app/types.ts).
-3. The catalog interface in `CollectionsView` will automatically parse and display the new item.
+LUMINA integrates with the `@google/genai` SDK to offer generative AI features. If a `GEMINI_API_KEY` is provided:
 
-### B. Adjusting Colors and Design System
-* The website's harmony is dictated by custom theme variables. 
-* Open [app/globals.css](file:///c:/Users/cooolbite/Desktop/luminiaa/app/globals.css) and look at the `@theme` block.
-* You can update core colors like `--color-primary` or surface/text variables (`--color-surface-background`, `--color-on-surface`) to quickly modify styling accents application-wide.
-
-### C. Implementing New Modals
-* Modals are managed in [app/page.tsx](file:///c:/Users/cooolbite/Desktop/luminiaa/app/page.tsx).
-* Add your modal name to the `activeModal` state union:
-  ```typescript
-  const [activeModal, setActiveModal] = useState<'specs' | 'design' | 'studio' | 'archive' | 'my-new-modal' | null>(null);
-  ```
-* Render the modal component conditionally at the bottom of the JSX tree, following the style of existing dialog slide-overs.
+* **Product Insights**: Autogenerate product description enhancements directly from the Admin Panel.
+* **Telemetry Suggestions**: Real-time analysis of stock value data to generate actionable administrative tips.
 
 ---
 
-## 5. Build & Verification
+## 🤝 Contribution Guidelines
 
-Before opening a pull request, run a production compilation verify sequence to ensure everything builds correctly:
-```bash
-npm run build
-```
-This script will execute static route checking, run TypeScript compiler checks, and compile optimized bundles.
+We welcome contributions from the global community! To contribute:
+
+1. Fork this repository.
+2. Create your feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit your changes (`git commit -m 'Add some amazing feature'`).
+4. Push to the branch (`git push origin feature/amazing-feature`).
+5. Open a Pull Request.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for details.

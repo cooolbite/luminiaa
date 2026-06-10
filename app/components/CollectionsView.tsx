@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Product, CartItem } from '../types';
-import { collectionsProducts } from '../data';
+import { Product, CartItem, ViewType } from '../types';
 
 interface CollectionsViewProps {
-  onNavigate: (view: 'home' | 'collections' | 'configure' | 'bag') => void;
+  onNavigate: (view: ViewType) => void;
   onAddToBag: (item: CartItem) => void;
+  products: Product[];
 }
 
-export default function CollectionsView({ onNavigate, onAddToBag }: CollectionsViewProps) {
+export default function CollectionsView({ onNavigate, onAddToBag, products }: CollectionsViewProps) {
   const [showToast, setShowToast] = useState<string | null>(null);
 
   const handleBuyClick = (product: Product) => {
@@ -69,7 +69,7 @@ export default function CollectionsView({ onNavigate, onAddToBag }: CollectionsV
 
         {/* Product Grid: 4 columns desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {collectionsProducts.map((product) => (
+          {products.map((product) => (
             <div 
               key={product.id}
               className="bg-surface-pearl border border-hairline rounded-xl overflow-hidden group hover:bg-white transition-all duration-300 flex flex-col justify-between"

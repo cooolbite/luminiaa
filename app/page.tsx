@@ -1,19 +1,74 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ViewType, CartItem } from './types';
-import { initialCart } from './data';
+import { ViewType, CartItem, Product, User } from './types';
+import { initialCart, collectionsProducts } from './data';
 import HomeView from './components/HomeView';
 import CollectionsView from './components/CollectionsView';
 import ConfigureView from './components/ConfigureView';
 import BagView from './components/BagView';
+import AdminView from './components/AdminView';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewType>('home');
   const [cart, setCart] = useState<CartItem[]>(initialCart);
 
+  // Stateful catalogs lifted for real-time CRUD propagation
+  const [products, setProducts] = useState<Product[]>(collectionsProducts);
+  const [users, setUsers] = useState<User[]>([
+    { id: 'usr-1', name: 'Master Admin', email: 'admin@lumina.io', role: 'Admin', status: 'Active', dateAdded: '2026-01-15' },
+    { id: 'usr-2', name: 'Christopher Nolan', email: 'nolan@imax.com', role: 'Editor', status: 'Active', dateAdded: '2026-03-22' },
+    { id: 'usr-3', name: 'Jane Doe', email: 'jane@gmail.com', role: 'Customer', status: 'Active', dateAdded: '2026-05-10' },
+    { id: 'usr-4', name: 'John Smith', email: 'john@yahoo.com', role: 'Customer', status: 'Suspended', dateAdded: '2026-06-01' },
+  ]);
+
   // States for interactive overlay drawers (Specs, Design, Studio, Archive)
   const [activeModal, setActiveModal] = useState<'specs' | 'design' | 'studio' | 'archive' | null>(null);
+
+  // Product state actions
+  const handleAddProduct = (newProduct: Omit<Product, 'id'>) => {
+    setProducts((prev) => [
+      {
+        ...newProduct,
+        id: `custom-prod-${Date.now()}`
+      },
+      ...prev
+    ]);
+  };
+
+  const handleEditProduct = (updatedProduct: Product) => {
+    setProducts((prev) => prev.map((p) => (p.id === updatedProduct.id ? updatedProduct : p)));
+  };
+
+  const handleDeleteProduct = (id: string) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+  };
+
+  // User state actions
+  const handleAddUser = (newUser: Omit<User, 'id' | 'dateAdded'>) => {
+    setUsers((prev) => [
+      {
+        ...newUser,
+        id: `user-id-${Date.now()}`,
+        dateAdded: new Date().toISOString().split('T')[0]
+      },
+      ...prev
+    ]);
+  };
+
+  const handleEditUser = (updatedUser: User) => {
+    setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
+  };
+
+  const handleDeleteUser = (id: string) => {
+    setUsers((prev) => prev.filter((u) => u.id !== id));
+  };
+
+  const handleToggleUserStatus = (id: string) => {
+    setUsers((prev) =>
+      prev.map((u) => (u.id === id ? { ...u, status: u.status === 'Active' ? 'Suspended' : 'Active' } : u))
+    );
+  };
 
   // Cart helper actions
   const handleAddToBag = (item: CartItem) => {
@@ -80,6 +135,12 @@ export default function App() {
               className={`hover:text-white transition-colors cursor-pointer ${currentView === 'collections' ? 'text-white underline' : 'text-gray-400'}`}
             >
               Collections
+            </button>
+            <button 
+              onClick={() => navigateTo('admin')}
+              className={`hover:text-white transition-colors cursor-pointer ${currentView === 'admin' ? 'text-red-400 font-bold underline' : 'text-gray-400'}`}
+            >
+              Admin Panel
             </button>
             <button 
               onClick={() => setActiveModal('studio')}
@@ -191,7 +252,7 @@ export default function App() {
           <HomeView onNavigate={navigateTo} />
         )}
         {currentView === 'collections' && (
-          <CollectionsView onNavigate={navigateTo} onAddToBag={handleAddToBag} />
+          <CollectionsView onNavigate={navigateTo} onAddToBag={handleAddToBag} products={products} />
         )}
         {currentView === 'configure' && (
           <ConfigureView onNavigate={navigateTo} onAddToBag={handleAddToBag} />
@@ -203,6 +264,19 @@ export default function App() {
             onUpdateQuantity={handleUpdateQuantity}
             onRemoveItem={handleRemoveItem}
             onClearCart={handleClearCart}
+          />
+        )}
+        {currentView === 'admin' && (
+          <AdminView
+            products={products}
+            users={users}
+            onAddProduct={handleAddProduct}
+            onEditProduct={handleEditProduct}
+            onDeleteProduct={handleDeleteProduct}
+            onAddUser={handleAddUser}
+            onEditUser={handleEditUser}
+            onDeleteUser={handleDeleteUser}
+            onToggleUserStatus={handleToggleUserStatus}
           />
         )}
       </main>
